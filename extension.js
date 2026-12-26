@@ -309,6 +309,23 @@ import Matter from "matter-js";
                             NAME:{type:Scratch.ArgumentType.STRING}
                         },
                     },
+                    {
+                        blockType: Scratch.BlockType.LABEL,
+                        text:'Imaginary objects'
+                    },
+                    {
+                        blockType: Scratch.BlockType.COMMAND,
+                        opcode:'newImaginaryObject',
+                        text:'create new imaginary object with a size of X: [SX] Y: [SY] at X: [X] Y: [Y] with ID object-physics-id[NAME] and motion type [T]',
+                        arguments:{
+                            NAME:{type:Scratch.ArgumentType.STRING},
+                            T:{type:Scratch.ArgumentType.STRING,menu:'STATICVALUES'},
+                            SX:{type:Scratch.ArgumentType.NUMBER},
+                            SY:{type:Scratch.ArgumentType.NUMBER},
+                            X:{type:Scratch.ArgumentType.NUMBER},
+                            Y:{type:Scratch.ArgumentType.NUMBER}
+                        },
+                    },
                                     //debug blocks
                     {
                         blockType: Scratch.BlockType.LABEL,
@@ -583,6 +600,15 @@ import Matter from "matter-js";
                 return;
             }
             console.warn("constraint not found")
+        }
+        // imaginary objects
+        newImaginaryObject(args,util){
+            const id=this.physID('object',args.name)
+            this.running[id]=util.target
+            if (id in this.physicsBodies){
+                return
+            }
+            this.physicsBodies[id]=new physicsObject(args.X,args.Y,args.SX,args.SY,args.T==="Static")
         }
     }
     Scratch.extensions.register(new physicsext());
