@@ -1,6 +1,6 @@
 {
   "name": "physicsplus",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Complex and performant Physics Extension for TurboWarp",
   "main": "extension.js",
   "scripts": {
