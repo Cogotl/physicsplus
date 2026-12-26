@@ -157,6 +157,18 @@ import Matter from "matter-js";
                         text:'Sync physics stage boundaries to project stage boundaries',
                     },
                     {
+                        blockType: Scratch.BlockType.REPORTER,
+                        opcode:'listPhysicsClones',
+                        text:'All sprite physics IDs',
+                        disableMonitor: true,
+                    },
+                    {
+                        blockType: Scratch.BlockType.REPORTER,
+                        opcode:'listPhysicsBodies',
+                        text:'All imaginary object physics IDs',
+                        disableMonitor: true,
+                    },
+                    {
                         blockType: Scratch.BlockType.LABEL,
                         text:'Sprite Physics',
                         filter: [Scratch.TargetType.SPRITE]
@@ -316,9 +328,9 @@ import Matter from "matter-js";
                     {
                         blockType: Scratch.BlockType.COMMAND,
                         opcode:'newImaginaryObject',
-                        text:'create new imaginary object with a size of X: [SX] Y: [SY] at X: [X] Y: [Y] with ID object-physics-id[NAME] and motion type [T]',
+                        text:'create new imaginary object with a size of X: [SX] Y: [SY] at X: [X] Y: [Y] with ID object-physics-id-[ID] and motion type [T]',
                         arguments:{
-                            NAME:{type:Scratch.ArgumentType.STRING},
+                            ID:{type:Scratch.ArgumentType.STRING},
                             T:{type:Scratch.ArgumentType.STRING,menu:'STATICVALUES'},
                             SX:{type:Scratch.ArgumentType.NUMBER},
                             SY:{type:Scratch.ArgumentType.NUMBER},
@@ -326,6 +338,28 @@ import Matter from "matter-js";
                             Y:{type:Scratch.ArgumentType.NUMBER}
                         },
                     },
+                    {
+                        blockType: Scratch.BlockType.COMMAND,
+                        opcode:'imaginarySetPosition',
+                        text:'move imaginary object with ID object-physics-id-[ID] to x:[X] y:[Y]',
+                        arguments:{
+                            ID:{type:Scratch.ArgumentType.STRING},
+                            X:{type:Scratch.ArgumentType.NUMBER,defaultValue:0},
+                            Y:{type:Scratch.ArgumentType.NUMBER,defaultValue:0},
+                        },
+                        filter: [Scratch.TargetType.SPRITE]
+                    },
+                    {
+                        blockType: Scratch.BlockType.COMMAND,
+                        opcode:'imaginarySetRotation',
+                        text:'point imaginary object with ID object-physics-id-[ID] in direction [D]',
+                        arguments:{
+                            ID:{type:Scratch.ArgumentType.STRING},
+                            D:{type:Scratch.ArgumentType.ANGLE,defaultValue:0},
+                        },
+                        filter: [Scratch.TargetType.SPRITE]
+                    },
+
                                     //debug blocks
                     {
                         blockType: Scratch.BlockType.LABEL,
@@ -384,6 +418,12 @@ import Matter from "matter-js";
         }
         physID(mode,ID){
             return `${mode}-physics-id-${ID}`;
+        }
+        listPhysicsClones(args){
+            return(JSON.stringify(Object.keys(this.physicsClones)))
+        }
+        listPhysicsBodies(args){
+            return(JSON.stringify(Object.keys(this.physicsBodies)))
         }
         //vector and scalar operations
         setPhysicsVectorByResolution(body,vectorParam,mx,my){
@@ -602,13 +642,30 @@ import Matter from "matter-js";
             console.warn("constraint not found")
         }
         // imaginary objects
-        newImaginaryObject(args,util){
-            const id=this.physID('object',args.name)
-            this.running[id]=util.target
+        newImaginaryObject(args){
+            const id=this.physID('object',args.ID)
             if (id in this.physicsBodies){
+                console.log("creation failed: object already exists")
                 return
             }
             this.physicsBodies[id]=new physicsObject(args.X,args.Y,args.SX,args.SY,args.T==="Static")
+        }
+        imaginarySetPosition(args){
+            if (this.physID('sprite',args.ID) in this.physicsBodies){
+                console.log("moving imaginary object.")
+                const physicsClone=this.physicsBodies[this.physID('object',args.ID)]["body"]
+                Matter.Body.setPosition(physicsClone, {
+                    x: args.X,
+                    y: -args.Y
+                });
+            }
+        }
+
+        imaginarySetRotation(args){
+            if (this.physID('sprite',args.ID) in this.physicsBodies){
+                const physicsClone=this.physicsBodies[this.physID('sprite',args.ID)]["body"]
+                Matter.Body.setAngle(physicsClone, (args.D-90) * Math.PI / 180);
+            }
         }
     }
     Scratch.extensions.register(new physicsext());
