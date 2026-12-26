@@ -12,11 +12,19 @@
   "license": "Apache-2.0",
   "type": "commonjs",
   "devDependencies": {
-    "@rollup/plugin-commonjs": "^29.0.3",
-    "@rollup/plugin-node-resolve": "^16.0.3",
-    "rollup": "^4.68.4"
+    "@rollup/plugin-commonjs": "^29.1.2",
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "rollup": "^4.71.1"
   },
   "dependencies": {
     "matter-js": "^0.20.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cogotl/physicsplus.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Cogotl/physicsplus/issues"
+  },
+  "homepage": "https://github.com/Cogotl/physicsplus#readme"
 }
