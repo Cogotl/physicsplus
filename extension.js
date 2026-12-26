@@ -330,12 +330,12 @@ import Matter from "matter-js";
                         opcode:'newImaginaryObject',
                         text:'create new imaginary object with a size of X: [SX] Y: [SY] at X: [X] Y: [Y] with ID object-physics-id-[ID] and motion type [T]',
                         arguments:{
-                            ID:{type:Scratch.ArgumentType.STRING},
+                            ID:{type:Scratch.ArgumentType.STRIN,defaultValue:"foo"},
                             T:{type:Scratch.ArgumentType.STRING,menu:'STATICVALUES'},
-                            SX:{type:Scratch.ArgumentType.NUMBER},
-                            SY:{type:Scratch.ArgumentType.NUMBER},
-                            X:{type:Scratch.ArgumentType.NUMBER},
-                            Y:{type:Scratch.ArgumentType.NUMBER}
+                            SX:{type:Scratch.ArgumentType.NUMBER,defaultValue:39},
+                            SY:{type:Scratch.ArgumentType.NUMBER,defaultValue:39},
+                            X:{type:Scratch.ArgumentType.NUMBER,defaultValue:0},
+                            Y:{type:Scratch.ArgumentType.NUMBER,defaultValue:0}
                         },
                     },
                     {
