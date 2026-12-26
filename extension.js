@@ -651,7 +651,7 @@ import Matter from "matter-js";
             this.physicsBodies[id]=new physicsObject(args.X,args.Y,args.SX,args.SY,args.T==="Static")
         }
         imaginarySetPosition(args){
-            if (this.physID('sprite',args.ID) in this.physicsBodies){
+            if (this.physID('object',args.ID) in this.physicsBodies){
                 console.log("moving imaginary object.")
                 const physicsClone=this.physicsBodies[this.physID('object',args.ID)]["body"]
                 Matter.Body.setPosition(physicsClone, {
@@ -662,8 +662,8 @@ import Matter from "matter-js";
         }
 
         imaginarySetRotation(args){
-            if (this.physID('sprite',args.ID) in this.physicsBodies){
-                const physicsClone=this.physicsBodies[this.physID('sprite',args.ID)]["body"]
+            if (this.physID('object',args.ID) in this.physicsBodies){
+                const physicsClone=this.physicsBodies[this.physID('object',args.ID)]["body"]
                 Matter.Body.setAngle(physicsClone, (args.D-90) * Math.PI / 180);
             }
         }
